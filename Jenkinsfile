@@ -12,13 +12,29 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                sh 'docker run --rm --user "$(id -u):$(id -g)" -v "$WORKSPACE:/app" -w /app node:26-alpine npm ci'
+                sh '''
+                    docker run --rm \
+                    --user "$(id -u):$(id -g)" \
+                    -e HOME=/tmp \
+                    -e npm_config_cache=/tmp/.npm \
+                    -v "$WORKSPACE:/app" \
+                    -w /app \
+                    node:26-alpine npm ci
+                '''
             }
         }
 
         stage('Test') {
             steps {
-                sh 'docker run --rm --user "$(id -u):$(id -g)" -v "$WORKSPACE:/app" -w /app node:26-alpine npm test'
+                sh '''
+                    docker run --rm \
+                    --user "$(id -u):$(id -g)" \
+                    -e HOME=/tmp \
+                    -e npm_config_cache=/tmp/.npm \
+                    -v "$WORKSPACE:/app" \
+                    -w /app \
+                    node:26-alpine npm test
+                '''
             }
         }
 
