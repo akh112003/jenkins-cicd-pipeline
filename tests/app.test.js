@@ -10,7 +10,7 @@ test('Homepage should return welcome message', async () => {
     assert.strictEqual(response.status, 200);
     assert.strictEqual(
         response.text,
-        'Welcome to Jenkins CI/CD Pipeline Project!'
+        'Welcome to Jenkins CI/CD Pipeline Project! - Auto Build Test'
     );
 });
 
