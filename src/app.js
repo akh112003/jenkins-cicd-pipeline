@@ -6,7 +6,7 @@ const PORT = process.env.PORT || 3000;
 
 // Homepage
 app.get('/', (req, res) => {
-    res.send('Welcome to Jenkins CI/CD Pipeline Project!');
+    res.send('Welcome to Jenkins CI/CD Pipeline Project! - Auto Build Test');
 });
 
 // Health check endpoint
